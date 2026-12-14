@@ -1,0 +1,192 @@
+.eda-dashboard {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.eda-header {
+  text-align: center;
+  color: white;
+  margin-bottom: 30px;
+}
+
+.eda-header h1 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.eda-subtitle {
+  font-size: 1.1em;
+  opacity: 0.9;
+}
+
+.connection-status {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  font-size: 0.9em;
+}
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ccc;
+  margin-right: 8px;
+  animation: pulse 2s infinite;
+}
+
+.status-indicator.connected {
+  background: #4caf50;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.eda-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.eda-panel {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.eda-panel h2 {
+  color: #667eea;
+  margin-bottom: 15px;
+  font-size: 1.3em;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 10px;
+}
+
+.eda-panel.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #333;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1em;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+}
+
+.eda-button {
+  width: 100%;
+  padding: 12px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.eda-button:hover {
+  background: #764ba2;
+}
+
+.eda-button:active {
+  transform: scale(0.98);
+}
+
+.events-log {
+  max-height: 400px;
+  overflow-y: auto;
+  background: #f9f9f9;
+  border-radius: 5px;
+  padding: 10px;
+}
+
+.no-events {
+  color: #999;
+  text-align: center;
+  padding: 20px;
+}
+
+.event-item {
+  padding: 12px;
+  margin-bottom: 10px;
+  background: white;
+  border-left: 4px solid #667eea;
+  border-radius: 4px;
+  font-size: 0.9em;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  animation: slideIn 0.3s ease-in;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.event-item.trip_created {
+  border-left-color: #4caf50;
+  background: #f1f8f4;
+}
+
+.event-item.payment_confirmed {
+  border-left-color: #ff9800;
+  background: #fff7f1;
+}
+
+.event-type {
+  font-weight: 600;
+  color: #667eea;
+  margin-bottom: 5px;
+}
+
+.event-data {
+  color: #555;
+  font-size: 0.85em;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-top: 5px;
+  font-family: 'Courier New', monospace;
+}
+
+.event-time {
+  font-size: 0.8em;
+  color: #999;
+  margin-top: 5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .eda-content { grid-template-columns: 1fr; }
+  .eda-header h1 { font-size: 1.8em; }
+  .eda-panel { padding: 15px; }
+}
